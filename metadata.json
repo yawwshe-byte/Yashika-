@@ -1,0 +1,11 @@
+{
+  "name": "Scripta Atelier",
+  "description": "Handwriting-to-text transcription studio with document analysis, live speech translation, voice conversations, offline PWA support, encrypted cloud sync, and cozy focus music.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

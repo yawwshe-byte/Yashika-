@@ -1,0 +1,556 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User workspace preferences, theme, and client-side privacy settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display label."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["parchment", "matcha", "sakura", "lavender", "sky"],
+          "description": "Selected studio color theme."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether late-night dark mode is enabled."
+        },
+        "encryptionEnabled": {
+          "type": "boolean",
+          "description": "Whether client-side AES-GCM encryption is active."
+        },
+        "encryptionSalt": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Base64 PBKDF2 salt for client-side key derivation."
+        },
+        "encryptionVerifier": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Encrypted verification token to validate passphrase locally."
+        },
+        "storageMode": {
+          "type": "string",
+          "enum": ["cloud_and_local", "local_only"],
+          "description": "Privacy storage mode preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "theme",
+        "darkMode",
+        "encryptionEnabled",
+        "storageMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HandwrittenNote": {
+      "title": "HandwrittenNote",
+      "description": "A transcribed handwritten note with mistake corrections, tags, and compressed preview.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique note identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the note owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Note title."
+        },
+        "rawTranscript": {
+          "type": "string",
+          "maxLength": 100000,
+          "description": "Verbatim OCR transcription of handwritten note."
+        },
+        "correctedTranscript": {
+          "type": "string",
+          "maxLength": 100000,
+          "description": "Mistake-corrected digital transcription."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Short study summary."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Handwritten or topical tags (max 15 items)."
+        },
+        "correctionsCount": {
+          "type": "integer",
+          "description": "Number of OCR mistake corrections applied."
+        },
+        "confidenceScore": {
+          "type": "number",
+          "description": "Model transcription confidence percentage (0 to 100)."
+        },
+        "isEncrypted": {
+          "type": "boolean",
+          "description": "Whether transcript fields are client-side encrypted."
+        },
+        "encryptedPayload": {
+          "type": "string",
+          "maxLength": 220000,
+          "description": "Base64 AES-GCM encrypted bundle when isEncrypted is true."
+        },
+        "thumbnailDataUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Compressed JPEG data URL preview of the enhanced handwritten note."
+        },
+        "enhancementPreset": {
+          "type": "string",
+          "enum": ["auto", "high_contrast", "ink_only", "invert", "original"],
+          "description": "Contrast enhancement preset used before OCR."
+        },
+        "isPinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned in the library."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "rawTranscript",
+        "correctedTranscript",
+        "summary",
+        "tags",
+        "correctionsCount",
+        "confidenceScore",
+        "isEncrypted",
+        "enhancementPreset",
+        "isPinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudBackup": {
+      "title": "CloudBackup",
+      "description": "Cloud snapshot checkpoint metadata for multi-device recovery.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique backup checkpoint ID."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Human-readable checkpoint label."
+        },
+        "noteCount": {
+          "type": "integer",
+          "description": "Total number of notes included in checkpoint."
+        },
+        "totalWords": {
+          "type": "integer",
+          "description": "Total word count across synced notes."
+        },
+        "noteIds": {
+          "type": "array",
+          "description": "List of note IDs captured in this checkpoint (max 200)."
+        },
+        "isEncrypted": {
+          "type": "boolean",
+          "description": "Whether notes in this checkpoint use client-side encryption."
+        },
+        "checksum": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "description": "SHA-256 digest of checkpoint contents."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "label",
+        "noteCount",
+        "totalWords",
+        "noteIds",
+        "isEncrypted",
+        "checksum",
+        "createdAt"
+      ]
+    },
+    "AdminOwner": {
+      "title": "AdminOwner",
+      "description": "Verified owner registry record granting access to owner-only monetization controls.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the app owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner"],
+          "description": "Fixed owner role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "MonetizationConfig": {
+      "title": "MonetizationConfig",
+      "description": "Public storefront pricing, free-tier quota, and non-secret ad/payment configuration.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the app owner."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"],
+          "description": "Storefront currency code."
+        },
+        "proMonthlyPrice": {
+          "type": "number",
+          "description": "Monthly Pro subscription price."
+        },
+        "proLifetimePrice": {
+          "type": "number",
+          "description": "One-time Pro lifetime unlock price."
+        },
+        "freeDailyLimit": {
+          "type": "integer",
+          "description": "Daily free AI scans/analyses/sessions allowed per free user."
+        },
+        "adsEnabled": {
+          "type": "boolean",
+          "description": "Whether ads are displayed to free online users."
+        },
+        "adsenseClientId": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Google AdSense publisher ID (ca-pub-...)."
+        },
+        "adsenseSlotId": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Google AdSense banner slot ID."
+        },
+        "paymentLinkUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional owner HTTPS checkout/payment link URL."
+        },
+        "requireProForDownload": {
+          "type": "boolean",
+          "description": "Whether offline Pro bundle exports require Pro plan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "currency",
+        "proMonthlyPrice",
+        "proLifetimePrice",
+        "freeDailyLimit",
+        "adsEnabled",
+        "adsenseClientId",
+        "adsenseSlotId",
+        "paymentLinkUrl",
+        "requireProForDownload",
+        "updatedAt"
+      ]
+    },
+    "UserEntitlement": {
+      "title": "UserEntitlement",
+      "description": "Per-user subscription plan, daily free quota usage, and activation source.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["free", "pro_monthly", "pro_lifetime"],
+          "description": "Current plan tier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "revoked"],
+          "description": "Entitlement status."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["free", "license_key", "owner_grant", "stripe"],
+          "description": "How the current plan was activated."
+        },
+        "licenseCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional redeemed license key ID."
+        },
+        "dailyUsageCount": {
+          "type": "integer",
+          "description": "Number of AI actions used on usageDate."
+        },
+        "usageDate": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "UTC date YYYY-MM-DD for daily quota tracking."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "plan",
+        "status",
+        "source",
+        "licenseCode",
+        "dailyUsageCount",
+        "usageDate",
+        "updatedAt"
+      ]
+    },
+    "LicenseKey": {
+      "title": "LicenseKey",
+      "description": "Owner-issued Pro license keys redeemable by paying customers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "License key code."
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase UID."
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["pro_monthly", "pro_lifetime"],
+          "description": "Plan unlocked by this key."
+        },
+        "pricePaid": {
+          "type": "number",
+          "description": "Sale price recorded for owner revenue analytics."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"],
+          "description": "Currency code."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "redeemed", "revoked"],
+          "description": "Redemption status."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional buyer or campaign memo."
+        },
+        "redeemedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of customer who redeemed the key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "redeemedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server redemption timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "plan",
+        "pricePaid",
+        "currency",
+        "status",
+        "note",
+        "redeemedBy",
+        "createdAt"
+      ]
+    },
+    "RevenueEvent": {
+      "title": "RevenueEvent",
+      "description": "Owner-readable ledger of redemptions, downloads, ad impressions, and usage events.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique event ID."
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase UID."
+        },
+        "actorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "User UID generating the event."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["checkout", "license_redeemed", "ad_impression", "app_download", "ai_usage"],
+          "description": "Type of monetization event."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Monetary value associated with event."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "INR", "JPY", "CAD", "AUD"],
+          "description": "Currency code."
+        },
+        "refId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Related license or transaction reference ID."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Human-readable event summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "actorUid",
+        "eventType",
+        "amount",
+        "currency",
+        "refId",
+        "label",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Owner-only user settings and encryption configuration."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/HandwrittenNote" },
+      "description": "Owner-only handwritten note transcriptions and tags."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/CloudBackup" },
+      "description": "Owner-only cloud backup checkpoints."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminOwner" },
+      "description": "App owner role marker created once for the first claiming verified owner."
+    },
+    "/monetization/{configId}": {
+      "schema": { "$ref": "#/entities/MonetizationConfig" },
+      "description": "Public storefront pricing & non-secret ad config (singleton doc 'config')."
+    },
+    "/entitlements/{userId}": {
+      "schema": { "$ref": "#/entities/UserEntitlement" },
+      "description": "Per-user plan status and daily free quota counter."
+    },
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/LicenseKey" },
+      "description": "Owner-issued Pro license keys redeemable atomically by buyers."
+    },
+    "/revenue_events/{eventId}": {
+      "schema": { "$ref": "#/entities/RevenueEvent" },
+      "description": "Owner-only revenue, ad impression, and app download event log."
+    }
+  }
+}
+
